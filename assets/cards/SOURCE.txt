@@ -1,0 +1,8 @@
+Card art source
+
+52 standard card face SVGs in this folder are from Webisso/playing-cards:
+https://github.com/Webisso/playing-cards
+https://webisso.github.io/playing-cards/
+
+The repository distributes the card images under the MIT License. See LICENSE.txt.
+The two joker cards in the game continue to use the locally supplied reference artwork.
