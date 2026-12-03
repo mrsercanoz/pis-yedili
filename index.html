@@ -228,9 +228,146 @@ body.my-turn .hand{filter:drop-shadow(0 -6px 18px #ffcf4a33)}
 <div class="overlay hidden" id="choice"><div class="modal" style="max-width:440px;text-align:center"><h2>Yerdeki türü seç</h2><p>Vale ile yerdeki türü seç.</p><div class="suit-choices" id="suitChoices"></div><div class="modal-actions"><button class="outline" id="cancelSuitChoice">İptal</button></div></div></div>
 <div class="overlay hidden" id="roundEnd"><div class="modal"><h2 id="roundTitle">El bitti!</h2><p id="roundMessage"></p><div id="endPenaltyPanel" class="hidden" style="border:1px solid #d8c67b55;border-radius:14px;padding:12px;margin:12px 0;background:#052d2666"><div id="endPenaltyStatus" style="text-align:center;margin-bottom:9px;color:#f0da98;font-weight:700"></div><div id="endPenaltyCards" class="score-draws" style="justify-content:center;min-height:75px"></div><div style="display:flex;justify-content:center;margin-top:10px"><button class="primary" id="endPenaltyBtn">Ceza ver</button></div></div><div class="score-scroll"><table class="scoreboard"><thead><tr><th>Sıra</th><th>Oyuncu</th><th>Eldeki kartlar</th><th>Eldeki sayı</th><th>Ceza kartları</th><th>Puan tabanı</th><th>Çarpan</th><th>Bu el</th><th>Toplam</th></tr></thead><tbody id="scoreRows"></tbody></table></div><div class="modal-actions"><button class="primary" id="nextBtn">Sonraki el</button><button class="outline" id="openScoreFromEnd">Puan tablosu</button><button class="outline" id="menuBtn">Ana menü</button></div></div></div>
 <div class="overlay hidden" id="scoreOverlay"><div class="modal"><h2>Puan tablosu</h2><p>Her el sonunda alınan ceza ve güncel toplam puanlar.</p><div class="score-scroll"><table class="scoreboard" id="scoreTable"></table></div><div class="modal-actions"><button class="primary" id="closeScore">Kapat</button></div></div></div><div class="overlay hidden" id="rules"><div class="modal"><h2>Masa kuralları</h2><p>Oyun, bu deneme için verdiğin açıklamaya göre oynanır.</p><div class="instructions"><div class="rule"><b>Deste ve açılış</b><span>İki 52’lik deste + 2 joker. Herkese 7 kart dağıtılır. Dağıtıcının solundaki oyuncu başlar; ilk kart sinek 2–6, 9, Q veya K olmalıdır.</span></div><div class="rule"><b>Normal hamle</b><span>Yerdeki kartın türü veya değeriyle eşleşen kart oynanır. Aynı değerin başka türü atılırsa yeni tür geçerli olur. Oynanabilir kartın olsa bile istersen bir kart çekebilirsin. Çektiğin kartı oynayabilir ya da çekme destesine tekrar tıklayıp sıranı geçebilirsin. Çektiğin kart oynanamıyorsa sıra otomatik geçer. Yerdeki kartla aynı tür ve değerde sıradan kartın varsa önce onu, ardından normal kurala uyan bir kart daha atarsın (Pişti-Şişti). A, 7, 8, 10 ve J ile Pişti-Şişti olmaz. Deste yenilenmez; çekilecek kart kalmadığında el puanlanır.</span></div><div class="rule"><b>7</b><span>Her 7, sonraki oyuncuya 3 kart cezası ekler; 7 ile ceza devredilebilir. 7 cezası alan oyuncu elindeki 7 ile cezayı devredebilir veya cezayı çekip aynı sırada normal kart oynayabilir. Joker cezası varsa önce 10/20 kart çekilir; elde 7 varsa normal hamlesinde seçebilir, yoksa 7 cezası da çekilir.</span></div><div class="rule"><b>10</b><span>10 oynanınca sıra bir önceki oyuncuya döner. O da 10 atarsa zincir geriye sürer; 10 atmazsa normal oyun yönünde devam eder.</span></div><div class="rule"><b>Vale / J</b><span>Yeni tür seçer. J ile bitirenin diğer oyuncuların kalan kartlarından aldığı ceza 2 katına çıkar.</span></div><div class="rule"><b>8</b><span>Sıradaki oyuncu atlanır; 4 kişilik oyunda karşısındaki oyuncu devam eder.</span></div><div class="rule"><b>Tek bildirimi</b><span>Elinde bir kart kalınca “Tek dedim” düğmesine basmalısın. Bildirim yapılana kadar sıra bekler; bildirimden sonra son kartı atabilirsin. Bildirim yapılmadan el bitmez ve ceza uygulanmaz. A, Joker ve Pişti-Şişti gibi zorunlu ek kart hamlelerinde aradaki tek kart için bekleme olmaz; ek hamleyle bitebilirsin.</span></div><div class="rule"><b>As</b><span>Diğer her oyuncu birer kart çeker; As’ı atan oyuncu bir kart daha oynar. As ile bitilmez: son kartın As ise desteden bir kart çekersin; uyuyorsa üzerine atıp bitirirsin, uymuyorsa kart elinde kalır ve sıra geçer.</span></div><div class="rule"><b>Joker</b><span>Joker atan bir kart daha oynar. Sıradaki oyuncu Jokerle karşılık verirse ceza 20 karta çıkar ve o da bir kart daha oynar; karşılık vermezse 10 kart çeker, ardından aynı sırada normal kartını oynar. Joker sonrası atılan 7'de önce Joker cezası çekilir; elde 7 varsa oynanır, yoksa 7 cezası da çekilir. Jokerle bitirenin diğer oyuncuların kart cezası 10 katına çıkar.</span></div><div class="rule"><b>El ve puan</b><span>9 el oynanır. El sonundaki her 7 için 3, her Joker için 10 ek kart çekilir; çekilen kartlarda yeni 7/Joker çıkarsa cezası da eklenir. Ceza havuzu çekme destesi, yerdeki kartlar, bitenin eli ve elinde 7 olmayan oyuncuların kartlarından kurulur; 7 bulunduran oyuncuların elleri havuz dışında kalır. Biten oyuncunun saat yönünün tersindeki ilk oyuncudan başlanır; çekilen kartlar her oyuncudan sonra havuza dönüp karıştırılır. Herkes bu açık puanlama sırasını ve çekilen kartları görür. Kart puanları eldeki sayıma eklenir. Kalan kartlar: A=11, J=25, Joker=100, K/Q=10, diğerleri yüz değeri. J ile bitiş x2. 7 ve Joker cezaları üst üste geldikçe çarpan birikir: iki 7 ×6, iki Joker ×20. Biten kişi toplamından normalde 100, jokerle bitişte 200 düşürür.</span></div></div><div class="modal-actions"><button class="primary" id="closeRules">Tamam</button></div></div></div>
-<div class="overlay hidden" id="onlineLobby"><div class="modal online-modal"><h2>Çevrimiçi masa salonu</h2><p>Açık masaları gör, boş koltuğa otur veya yeni masa aç. Oyuncu sayısına seni de dahil et; eksik gerçek oyuncu koltukları katılanları bekler, kalan koltukları botlar doldurur.</p><div id="lobbyListView"><div class="online-toolbar"><button class="primary" id="refreshTables">Masaları yenile</button></div><div class="table-list" id="tableList"></div><hr><h3>Yeni masa aç</h3><div class="form-grid"><div class="field"><label for="onlineName">Masa adı</label><input id="onlineName" maxlength="30" value="Yeni masa"></div><div class="field"><label for="onlinePlayer">Oyuncu adın</label><input id="onlinePlayer" maxlength="18" value="Oyuncu"></div><div class="field"><label for="onlineHumans">Gerçek oyuncu sayısı (seni dahil)</label><select id="onlineHumans"><option value="1">1 gerçek oyuncu + 3 bot</option><option value="2" selected>2 gerçek oyuncu + 2 bot</option><option value="3">3 gerçek oyuncu + 1 bot</option><option value="4">4 gerçek oyuncu</option></select></div><div class="field"><label for="onlineRounds">El sayısı</label><select id="onlineRounds"><option value="1">1 el</option><option value="3">3 el</option><option value="5">5 el</option><option value="7">7 el</option><option value="9" selected>9 el</option><option value="11">11 el</option></select></div></div><div class="modal-actions"><button class="primary" id="createTable">Masa aç</button><button class="outline" id="closeLobby">Kapat</button></div></div><div id="roomView" class="hidden"><div class="room-head"><h3 id="roomTitle"></h3><span id="roomStatus"></span></div><div id="roomSeats" class="room-seats"></div><div class="online-chat"><div class="chat-title">Masa sohbeti</div><div id="chatMessages" class="chat-messages"></div><form id="chatForm"><input id="chatInput" maxlength="280" placeholder="Mesaj yaz…"><button class="primary">Gönder</button></form></div><div class="modal-actions"><button class="primary hidden" id="startOnline">Oyunu başlat</button><button class="outline" id="leaveRoom">Masadan ayrıl</button></div></div></div></div>
+<div class="overlay hidden" id="onlineLobby"><div class="modal online-modal salon">
+<header class="salon-head"><div class="salon-title"><span class="salon-logo">7</span><div><h2>Çevrimiçi salon</h2><small id="salonOnline">Bağlanıyor…</small></div></div><label class="salon-me" title="Salonda görünen adın"><span class="salon-me-av" id="salonMeAv">?</span><input id="onlinePlayer" maxlength="18" value="Oyuncu" aria-label="Oyuncu adın" autocomplete="nickname"><span class="salon-me-edit" aria-hidden="true">✎</span></label><button class="salon-x" id="closeLobby" type="button" aria-label="Salonu kapat">✕</button></header>
+<div id="lobbyListView" class="salon-main">
+<nav class="salon-tabs" role="tablist"><button type="button" class="on" data-tab="tables" role="tab">Masalar <b id="tabTablesCount"></b></button><button type="button" data-tab="players" role="tab">Oyuncular <b id="tabPlayersCount"></b></button></nav>
+<div class="salon-body"><section class="salon-pane on" data-pane="tables"><div class="pane-head"><h3>Masalar</h3><button class="ghost-btn" id="refreshTables" type="button" title="Yenile" aria-label="Masaları yenile">↻</button></div><div class="table-list" id="tableList"><div class="empty-state">Masalar yükleniyor…</div></div></section>
+<section class="salon-pane" data-pane="players"><div class="pane-head"><h3>Salondaki oyuncular</h3></div><div class="player-list" id="lobbyPlayers"></div><p class="pane-hint">Salondaki birine <b>Birlikte oyna</b> dersen sana bir masa açılır ve ona davet gider.</p></section></div>
+<div class="salon-create"><button class="primary salon-create-toggle" id="openCreate" type="button">＋ Yeni masa aç</button><div class="create-sheet hidden" id="createSheet"><div class="field"><label for="onlineName">Masa adı</label><input id="onlineName" maxlength="30" value="Yeni masa"></div><div class="field"><label>Gerçek oyuncu (sen dahil)</label><div class="seg" data-for="onlineHumans"></div><select id="onlineHumans" class="seg-src"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></div><div class="field"><label>El sayısı</label><div class="seg" data-for="onlineRounds"></div><select id="onlineRounds" class="seg-src"><option value="1">1</option><option value="3">3</option><option value="5">5</option><option value="7">7</option><option value="9" selected>9</option><option value="11">11</option></select></div><div class="create-actions"><button class="outline" type="button" id="cancelCreate">Vazgeç</button><button class="primary" type="button" id="createTable">Masayı aç</button></div></div></div>
+</div>
+<div id="roomView" class="hidden"><div class="room-head"><h3 id="roomTitle"></h3><span id="roomStatus"></span></div><div class="room-grid"><div><div id="roomSeats" class="room-seats"></div><div class="room-invite"><div class="pane-head"><h3>Salondan davet et</h3></div><div class="player-list compact" id="roomInviteList"></div></div></div><div class="online-chat"><div class="chat-title">Masa sohbeti</div><div id="chatMessages" class="chat-messages"></div><form id="chatForm"><input id="chatInput" maxlength="280" placeholder="Mesaj yaz…"><button class="primary">Gönder</button></form></div></div><div class="modal-actions"><button class="primary hidden" id="startOnline">Oyunu başlat</button><button class="outline" id="leaveRoom">Masadan ayrıl</button></div></div>
+</div></div>
+<div class="invite-stack" id="inviteStack" aria-live="polite"></div>
 <style>
 .online-modal{max-width:620px}.online-toolbar{display:flex;justify-content:flex-end;margin-bottom:10px}.table-list{display:grid;gap:8px;max-height:220px;overflow:auto}.table-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid #e0c77a55;border-radius:12px;background:#071f19aa}.table-row strong,.table-row small{display:block}.table-row small{color:#c2d4c8;margin-top:3px}.room-head{display:flex;align-items:center;justify-content:space-between}.room-seats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}.room-seat{border:1px solid #e0c77a55;background:#071f19aa;border-radius:10px;padding:9px}.room-seat small{display:block;color:#becfc4;margin-top:4px}.online-chat{border:1px solid #e0c77a55;border-radius:12px;padding:10px;background:#041d16aa}.chat-title{font-weight:800;margin-bottom:7px}.chat-messages{height:150px;overflow:auto;display:flex;flex-direction:column;gap:5px;text-align:left}.chat-message{font-size:13px;overflow-wrap:anywhere}.chat-message b{color:#f2d47b;margin-right:5px}.online-chat form{display:flex;gap:7px;margin-top:8px}.online-chat input{flex:1;min-width:0;border-radius:9px;padding:9px;border:1px solid #b3985266;background:#071b15;color:#fff}.room-chat-toggle{position:fixed;z-index:110;right:16px;bottom:14px}.hidden{display:none!important}
+</style>
+<style>
+/* ===== Çevrimiçi salon ===== */
+#onlineLobby{padding:12px}
+#onlineLobby .salon{width:min(940px,100%);max-width:none;height:min(820px,94vh);max-height:none;padding:0;display:flex;flex-direction:column;overflow:hidden;border-radius:22px;text-align:left}
+#onlineLobby .salon-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #e8c87326;background:linear-gradient(180deg,#2e1b11,#1b100a);flex:0 0 auto}
+#onlineLobby .salon-title{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+#onlineLobby .salon-title>div{min-width:0;overflow:hidden}
+#onlineLobby .salon-title h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#onlineLobby .salon-logo{flex:0 0 38px;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font:700 20px 'Playfair Display',Georgia,serif;color:#2b1606;background:linear-gradient(180deg,#f7dc8e,#c99a3c);box-shadow:0 4px 12px #0008}
+#onlineLobby .salon-title h2{margin:0;font:700 19px 'Playfair Display',Georgia,serif;color:#fff3d6;line-height:1.15}
+#onlineLobby .salon-title small{color:#cbb98a;font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#onlineLobby .salon-me{display:flex;align-items:center;gap:6px;background:#0b0604b3;border:1px solid #e8c87344;border-radius:99px;padding:4px 10px 4px 4px;cursor:text;margin:0}
+#onlineLobby .salon-me:focus-within{border-color:#e8c873}
+#onlineLobby .salon-me-av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#2b1606;background:linear-gradient(180deg,#f7dc8e,#c99a3c)}
+#onlineLobby .salon-me input{background:none;border:0;color:#fff3d6;font-weight:800;width:104px;outline:none;font-size:14px;padding:4px 0;font-family:inherit}
+#onlineLobby .salon-me-edit{color:#cbb98a;font-size:12px}
+#onlineLobby .salon-x{flex:0 0 38px;background:#0b0604b3;border:1px solid #e8c87333;color:#f3e3b5;font-size:16px;width:38px;height:38px;border-radius:11px;padding:0}
+#onlineLobby .salon-main{flex:1;display:flex;flex-direction:column;min-height:0}
+#onlineLobby .salon-tabs{display:none}
+#onlineLobby .salon-body{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:1.4fr 1fr;gap:18px;padding:16px;align-content:start}
+#onlineLobby .pane-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;min-height:32px}
+#onlineLobby .pane-head h3{margin:0;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:#e8c873;font-weight:800}
+#onlineLobby .ghost-btn{background:#0b0604b3;border:1px solid #e8c87333;color:#f3e3b5;border-radius:10px;width:34px;height:32px;padding:0;font-size:16px}
+#onlineLobby .pane-hint{color:#a8987a;font-size:12px;margin:12px 2px 0;line-height:1.45}
+#onlineLobby .table-list{max-height:none;overflow:visible;display:grid;gap:10px}
+#onlineLobby .tcard{display:grid;grid-template-columns:78px 1fr auto;align-items:center;gap:14px;padding:12px 14px 12px 12px;border-radius:18px;background:linear-gradient(180deg,#24160dee,#150c07ee);border:1px solid #e8c87333;box-shadow:0 6px 18px #0007;animation:cardIn .25s ease-out}
+#onlineLobby .tcard.ready{border-color:#7fd99a70;box-shadow:0 0 0 1px #7fd99a1f,0 8px 22px #0008}
+#onlineLobby .tcard.mine{border-color:#e8c873}
+#onlineLobby .tcard.playing,#onlineLobby .tcard.full{opacity:.72}
+@keyframes cardIn{from{opacity:0;transform:translateY(6px)}}
+#onlineLobby .tmini{position:relative;width:62px;height:62px;margin:8px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#1d7259,#0a3c31 72%);border:3px solid #6b3f22;box-shadow:inset 0 0 12px #000a,0 3px 8px #0008}
+#onlineLobby .tmini i{position:absolute;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:900 10px 'DM Sans',system-ui,sans-serif;font-style:normal;color:#fff;transform:translate(-50%,-50%);box-shadow:0 2px 5px #0009;background:#3a4a55}
+#onlineLobby .tmini i.p0{left:50%;top:100%}#onlineLobby .tmini i.p1{left:0;top:50%}#onlineLobby .tmini i.p2{left:50%;top:0}#onlineLobby .tmini i.p3{left:100%;top:50%}
+#onlineLobby .tmini i.human{background:radial-gradient(circle at 35% 30%,hsl(var(--h) 70% 64%),hsl(var(--h) 60% 34%))}
+#onlineLobby .tmini i.bot{background:#33424c;font-size:12px}
+#onlineLobby .tmini i.open{background:#0b0604;border:1.5px dashed #7fd99a;color:#7fd99a;font-size:14px}
+#onlineLobby .tinfo{min-width:0}
+#onlineLobby .tinfo h4{margin:0 0 3px;font-size:16px;color:#fff3d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#onlineLobby .tinfo p{margin:0 0 7px;color:#cbb98a;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#onlineLobby .badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;border-radius:99px;padding:3px 10px;background:#0b0604b3;border:1px solid #e8c87333;color:#f1e3be;white-space:nowrap}
+#onlineLobby .badge.green{color:#a6f2bd;border-color:#7fd99a55;background:#0d2a1bcc}
+#onlineLobby .badge.green::before{content:'';width:7px;height:7px;border-radius:50%;background:#58d47f;box-shadow:0 0 8px #58d47f;animation:pulseDot 1.6s ease-in-out infinite}
+#onlineLobby .badge.amber{color:#ffd88a;border-color:#e8c87366}
+@keyframes pulseDot{50%{opacity:.35}}
+#onlineLobby .tcard .primary,#onlineLobby .tcard .outline{padding:10px 16px;white-space:nowrap}
+#onlineLobby .empty-state{text-align:center;padding:28px 14px;color:#cbb98a;border:1px dashed #e8c87340;border-radius:18px;line-height:1.5;font-size:14px}
+#onlineLobby .empty-state b{display:block;color:#fff3d6;font-size:15px;margin-bottom:4px}
+#onlineLobby .player-list{display:grid;gap:8px}
+#onlineLobby .pitem{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:14px;background:#150c07cc;border:1px solid #e8c87326}
+#onlineLobby .pitem.me{border-color:#e8c87366;background:#2a1a0ecc}
+#onlineLobby .pav{flex:0 0 38px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;background:radial-gradient(circle at 35% 30%,hsl(var(--h) 70% 64%),hsl(var(--h) 60% 34%));position:relative;text-shadow:0 1px 2px #0008}
+#onlineLobby .pav::after{content:'';position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;border:2px solid #150c07;background:var(--dot,#58d47f)}
+#onlineLobby .pinfo{flex:1;min-width:0}
+#onlineLobby .pinfo b{display:block;color:#fff3d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+#onlineLobby .pinfo small{color:#cbb98a;font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#onlineLobby .pitem .sm{padding:8px 12px;font-size:12px;border-radius:10px;white-space:nowrap}
+#onlineLobby .pitem .sm:disabled{opacity:.6}
+#onlineLobby .salon-create{flex:0 0 auto;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid #e8c87326;background:#140b07}
+#onlineLobby .salon-create-toggle{width:100%;padding:13px;font-size:15px}
+#onlineLobby .create-sheet{display:grid;gap:0;animation:cardIn .2s ease-out}
+#onlineLobby .create-sheet .field{margin:8px 0}
+#onlineLobby .seg{display:flex;flex-wrap:wrap;gap:6px}
+#onlineLobby .seg button{flex:1 0 auto;min-width:46px;padding:9px 8px;border-radius:11px;background:#0b0604;border:1px solid #e8c87333;color:#f1e3be;font-weight:800;font-family:inherit}
+#onlineLobby .seg button small{display:block;font-size:10px;font-weight:700;opacity:.75;margin-top:2px}
+#onlineLobby .seg button.on{background:linear-gradient(180deg,#f7dc8e,#d8ab4c);color:#2b1606;border-color:transparent;box-shadow:0 3px 0 #7d5418}
+#onlineLobby .seg-src{display:none!important}
+#onlineLobby .create-actions{display:flex;gap:8px;margin-top:10px}
+#onlineLobby .create-actions button{flex:1;padding:12px}
+/* oda */
+#onlineLobby #roomView{flex:1;min-height:0;overflow:auto;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px))}
+#onlineLobby .room-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;margin-bottom:4px}
+#onlineLobby .room-head h3{margin:0;font:700 22px 'Playfair Display',Georgia,serif;color:#fff3d6}
+#onlineLobby #roomStatus{font-size:12px;font-weight:800;color:#a6f2bd;background:#0d2a1bcc;border:1px solid #7fd99a44;border-radius:99px;padding:4px 12px}
+#onlineLobby .room-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start;padding:0 30px}
+#onlineLobby #roomSeats{display:block;margin:0;height:auto;border:0;border-radius:0;background:none}
+#onlineLobby .room-table{position:relative;width:min(250px,64vw);aspect-ratio:1;margin:46px auto 52px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#1d7259,#0a3c31 72%);border:9px solid #6b3f22;box-shadow:inset 0 0 30px #000a,0 0 0 2px #e8c87333,0 16px 34px #000a}
+#onlineLobby .room-table .ctr{position:absolute;inset:22%;display:grid;place-items:center;text-align:center;color:#e8c873cc;font:700 13px 'Playfair Display',Georgia,serif;letter-spacing:2px;text-transform:uppercase}
+#onlineLobby .rseat{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0;color:#fff3d6;font-family:inherit;min-width:0}
+#onlineLobby .rseat.p0{left:50%;top:100%}#onlineLobby .rseat.p1{left:0;top:50%}#onlineLobby .rseat.p2{left:50%;top:0}#onlineLobby .rseat.p3{left:100%;top:50%}
+#onlineLobby .rseat .ra{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:18px;color:#fff;background:radial-gradient(circle at 35% 30%,hsl(var(--h) 70% 64%),hsl(var(--h) 60% 34%));box-shadow:0 0 0 3px #0b0604,0 6px 14px #000a;text-shadow:0 1px 2px #0008}
+#onlineLobby .rseat.bot .ra{background:#33424c;font-size:22px}
+#onlineLobby .rseat.open .ra{background:#0b0604;border:2px dashed #7fd99a;color:#7fd99a;font-size:22px;box-shadow:none}
+#onlineLobby button.rseat.open .ra{cursor:pointer}
+#onlineLobby button.rseat.open:hover .ra{background:#0d2a1b}
+#onlineLobby .rseat.me .ra{box-shadow:0 0 0 3px #e8c873,0 0 18px #ffcf5a88}
+#onlineLobby .rseat .rn{font-size:12px;font-weight:800;background:#0b0604e6;border:1px solid #e8c87333;padding:3px 9px;border-radius:99px;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#onlineLobby .rseat .rn em{font-style:normal;color:#e8c873}
+#onlineLobby .room-invite{margin-top:4px}
+#onlineLobby .online-chat{border:1px solid #e8c87333;border-radius:16px;background:#0b0604a8;padding:12px}
+#onlineLobby .chat-title{color:#e8c873;font-size:12px;letter-spacing:2.5px;text-transform:uppercase}
+#onlineLobby .chat-messages{height:220px}
+#onlineLobby #roomView .modal-actions{justify-content:center;flex-wrap:wrap;gap:8px;margin-top:14px}
+/* davet kartları */
+.invite-stack{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:9000;display:grid;gap:8px;width:min(420px,calc(100% - 20px));pointer-events:none}
+.invite-card{pointer-events:auto;background:linear-gradient(180deg,#2e1b11,#1b100a);border:1px solid #e8c873;border-radius:18px;padding:13px 13px 10px;box-shadow:0 18px 44px #000d,0 0 24px #ffcf5a33;animation:invIn .3s cubic-bezier(.2,.8,.2,1);color:#fff3d6}
+.invite-card .top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.invite-card .ic{flex:0 0 40px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:linear-gradient(180deg,#f7dc8e,#c99a3c)}
+.invite-card p{margin:0;font-size:14px;line-height:1.35}
+.invite-card p b{color:#ffd88a}
+.invite-card .row{display:flex;gap:8px}
+.invite-card .row button{flex:1;padding:11px}
+.invite-card .bar{height:3px;border-radius:3px;background:#e8c873;margin-top:10px;transform-origin:left;animation:invBar linear forwards}
+@keyframes invIn{from{opacity:0;transform:translateY(-16px) scale(.97)}}
+@keyframes invBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media (max-width:760px){
+ #onlineLobby{padding:0}
+ #onlineLobby .salon{width:100%;height:100%;height:100dvh;border-radius:0;box-shadow:none;border:0}
+ #onlineLobby .salon-tabs{display:flex;gap:6px;padding:10px 12px 0;flex:0 0 auto}
+ #onlineLobby .salon-tabs button{flex:1;padding:10px;border-radius:12px;background:#0b0604b3;border:1px solid #e8c87326;color:#cbb98a;font-weight:800;font-family:inherit}
+ #onlineLobby .salon-tabs button b{display:inline-block;min-width:20px;margin-left:4px;padding:1px 6px;border-radius:99px;background:#e8c87322;color:#ffd88a;font-size:11px}
+ #onlineLobby .salon-tabs button.on{background:#2a1a0e;border-color:#e8c87388;color:#fff3d6}
+ #onlineLobby .salon-body{display:block;padding:12px}
+ #onlineLobby .salon-pane{display:none}
+ #onlineLobby .salon-pane.on{display:block}
+ #onlineLobby .salon-me input{width:70px}
+ #onlineLobby .salon-title h2{font-size:17px}
+ #onlineLobby .salon-head{padding:12px}
+ #onlineLobby .room-table{width:min(210px,56vw);margin:44px auto 56px}
+ #onlineLobby .salon-me-edit{display:none}
+ #onlineLobby .tcard{grid-template-columns:70px 1fr;gap:10px 12px}
+ #onlineLobby .tmini{width:54px;height:54px}
+ #onlineLobby .tcard > button{grid-column:1/-1;width:100%}
+ #onlineLobby .room-grid{grid-template-columns:1fr;padding:0}
+ #onlineLobby .chat-messages{height:160px}
+}
+@media (max-width:380px){#onlineLobby .salon-title h2{font-size:16px}#onlineLobby .salon-me input{width:64px}}
 </style>
 <div id="gameChat" class="game-chat hidden"><button class="primary room-chat-toggle" id="gameChatToggle">💬 Sohbet</button><div id="gameChatPanel" class="game-chat-panel hidden"><div class="chat-title">Masa sohbeti <button class="outline" id="closeGameChat" type="button">Kapat</button></div><div id="gameChatMessages" class="chat-messages"></div><form id="gameChatForm"><input id="gameChatInput" maxlength="280" placeholder="Mesaj yaz…"><button class="primary">Gönder</button></form></div></div>
 <style>
@@ -507,6 +644,93 @@ async function resumeSession(){let s=null;try{s=JSON.parse(sessionStorage.getIte
   const me=x.room.players.find(p=>p.id===s.playerId);$('setup').classList.add('hidden');
   enterRoom({room:x.room,player:{host:!!s.host,token:s.token,id:s.playerId,seat:me?.seat??s.seat}});notify('Masaya yeniden bağlandın.');return true}
  catch{clearSession();return false}}
+/* ===== Çevrimiçi salon: oyuncular, davetler, masa kartları ===== */
+const salon={id:null,token:null,name:null,timer:null,busy:false,data:null,invited:new Map(),seenInvites:new Set(),dismissed:new Set(),nameTimer:null};
+try{const s=JSON.parse(sessionStorage.getItem('pisYediliSalon')||'null');if(s?.id&&s?.token){salon.id=s.id;salon.token=s.token}}catch{}
+const hueOf=name=>{let h=0;for(const ch of String(name||''))h=(h*31+ch.codePointAt(0))%360;return h};
+const initialOf=name=>(String(name||'?').trim()[0]||'?').toLocaleUpperCase('tr');
+function salonName(){return ($('onlinePlayer').value||'').trim()||'Oyuncu'}
+function lobbyOpen(){return !$('onlineLobby').classList.contains('hidden')}
+async function salonHello(){const x=await onlineApi('/api/lobby/hello',{id:salon.id,token:salon.token,name:salonName()});salon.id=x.id;salon.token=x.token;salon.name=x.name;try{sessionStorage.setItem('pisYediliSalon',JSON.stringify({id:x.id,token:x.token}))}catch{}}
+function salonQuery(){const q=new URLSearchParams({id:salon.id,token:salon.token});if(online.active&&online.roomId){q.set('room',online.roomId);q.set('roomToken',online.token)}return q}
+async function salonTick(force){if(salon.busy)return;if(!force&&!lobbyOpen()&&!online.active)return;salon.busy=true;
+ try{if(!salon.id)await salonHello();let x;try{x=await onlineApi('/api/lobby?'+salonQuery())}catch(e){if(!/oturumu/.test(e.message))throw e;salon.id=null;await salonHello();x=await onlineApi('/api/lobby?'+salonQuery())}
+  salon.data=x;renderSalon(x);(x.notices||[]).forEach(n=>{notify(n.text);if(n.accept)sound('turn')});renderInvites(x.invites||[])}
+ catch(e){if(lobbyOpen())$('salonOnline').textContent='Sunucuya ulaşılamıyor, yeniden deneniyor…'}
+ finally{salon.busy=false}}
+setInterval(()=>salonTick(false),2500);
+
+function seatsOf(t){const seats=[0,1,2,3].map(i=>{const p=t.players.find(q=>q.seat===i);return p?{kind:p.bot?'bot':'human',name:p.name}:null});let open=t.status==='waiting'?t.openSeats:0;return seats.map(s=>s||(open-->0?{kind:'open'}:{kind:'bot',name:'Bilgisayar'}))}
+function miniTable(t){return `<div class="tmini" aria-hidden="true">${seatsOf(t).map((s,i)=>s.kind==='human'?`<i class="p${i} human" style="--h:${hueOf(s.name)}">${escapeHtml(initialOf(s.name))}</i>`:s.kind==='open'?`<i class="p${i} open">+</i>`:`<i class="p${i} bot">🤖</i>`).join('')}</div>`}
+function tableBadge(t){if(t.status==='playing')return '<span class="badge">Oyunda</span>';if(t.startsIn!=null&&t.openSeats===0)return `<span class="badge amber">Başlıyor · ${Math.max(1,Math.ceil(t.startsIn/1000))} sn</span>`;if(t.joinable)return `<span class="badge green">Oturmaya hazır · ${t.openSeats} boş koltuk</span>`;return '<span class="badge">Dolu</span>'}
+function renderSalon(x){
+ const players=x.players||[],tables=x.tables||[],joinable=tables.filter(t=>t.joinable).length,lobbyPeople=players.filter(p=>!p.me&&p.status==='lobby');
+ $('salonOnline').textContent=`${players.length} oyuncu çevrimiçi · ${joinable} masa oturmaya hazır`;
+ $('salonMeAv').textContent=initialOf(salonName());$('tabTablesCount').textContent=tables.length||'';$('tabPlayersCount').textContent=players.length||'';
+ const list=$('tableList');
+ if(!tables.length)list.innerHTML='<div class="empty-state"><b>Henüz açık masa yok</b>Aşağıdan yeni bir masa aç ya da salondaki birine “Birlikte oyna” de.</div>';
+ else{list.innerHTML='';for(const t of tables){const mine=online.active&&online.roomId===t.id,card=document.createElement('article');card.className='tcard '+(mine?'mine ':'')+(t.status==='playing'?'playing':t.joinable?'ready':'full');
+  card.innerHTML=`${miniTable(t)}<div class="tinfo"><h4>${escapeHtml(t.name)}</h4><p>${escapeHtml(t.host)} · ${t.rounds} el · ${t.humanLimit} gerçek, ${t.bots} bot</p>${tableBadge(t)}</div>`;
+  const b=document.createElement('button');b.type='button';if(mine){b.className='outline';b.textContent='Masana dön';b.onclick=()=>{$('lobbyListView').classList.add('hidden');$('roomView').classList.remove('hidden')}}else if(t.joinable){b.className='primary';b.textContent='Otur';b.onclick=()=>joinFromSalon(t.id)}else{b.className='outline';b.textContent=t.status==='playing'?'Oyunda':'Dolu';b.disabled=true}
+  card.append(b);list.append(card)}}
+ const pl=$('lobbyPlayers');pl.innerHTML='';
+ if(players.length<=1)pl.innerHTML='<div class="empty-state"><b>Salonda şimdilik yalnızsın</b>Arkadaşına davet bağlantısı gönderebilir ya da bir masa açıp bekleyebilirsin.</div>';
+ for(const p of players)pl.append(playerItem(p,false));
+ renderRoomInvites();}
+function statusText(p){return p.status==='lobby'?{t:'Salonda',c:'#58d47f'}:p.status==='table'?{t:`Masada · ${p.tableName||''}`,c:'#e8c873'}:{t:`Oyunda · ${p.tableName||''}`,c:'#8a7a66'}}
+function canInviteNow(){const r=online.room;return online.active&&r&&r.status==='waiting'&&r.openSeats>0}
+function playerItem(p,compact){const el=document.createElement('div');el.className='pitem'+(p.me?' me':'');const st=statusText(p);
+ el.innerHTML=`<span class="pav" style="--h:${hueOf(p.name)};--dot:${st.c}">${escapeHtml(initialOf(p.name))}</span><div class="pinfo"><b>${escapeHtml(p.name)}${p.me?' <span style="color:#e8c873;font-weight:700">(sen)</span>':''}</b><small>${escapeHtml(st.t)}</small></div>`;
+ if(!p.me&&p.status==='lobby'){const b=document.createElement('button');b.type='button';const sent=salon.invited.get(p.id),recent=sent&&Date.now()-sent<60000;
+  if(canInviteNow()){b.className='primary sm';b.textContent=recent?'Gönderildi ✓':'Davet et';b.disabled=!!recent;b.onclick=()=>sendInvite(p,b)}
+  else if(!online.active&&!compact){b.className='outline sm';b.textContent=recent?'Gönderildi ✓':'Birlikte oyna';b.disabled=!!recent;b.onclick=()=>playTogether(p,b)}
+  else{b.className='outline sm';b.textContent='Davet et';b.disabled=true;b.title='Masanda boş koltuk yok'}
+  el.append(b)}
+ return el}
+function renderRoomInvites(){const box=$('roomInviteList');if(!box||!salon.data)return;const people=(salon.data.players||[]).filter(p=>!p.me&&p.status==='lobby');box.innerHTML='';
+ const wrap=box.closest('.room-invite');if(wrap)wrap.classList.toggle('hidden',!(online.room&&online.room.status==='waiting'));
+ if(!people.length){box.innerHTML='<div class="empty-state" style="padding:16px">Salonda boşta oyuncu yok. Davet bağlantısını paylaşabilirsin.</div>';return}
+ if(!canInviteNow()){box.innerHTML='<div class="empty-state" style="padding:16px">Masan dolu; davet gerekmiyor.</div>';return}
+ people.forEach(p=>box.append(playerItem(p,true)))}
+async function sendInvite(p,btn){if(!canInviteNow())return;btn.disabled=true;btn.textContent='Gönderiliyor…';try{await onlineApi('/api/lobby/invite',{id:salon.id,token:salon.token,roomId:online.roomId,roomToken:online.token,to:p.id});salon.invited.set(p.id,Date.now());btn.textContent='Gönderildi ✓';notify(`${p.name} adlı oyuncuya davet gönderildi.`)}catch(e){btn.disabled=false;btn.textContent='Davet et';notify(e.message)}}
+async function playTogether(p,btn){btn.disabled=true;btn.textContent='Masa açılıyor…';try{if(!$('onlineName').value.trim()||$('onlineName').value==='Yeni masa')$('onlineName').value=`${salonName()} masası`;if(Number($('onlineHumans').value)<2){$('onlineHumans').value='2';paintSegs()}await createTable();if(!online.active)throw new Error('Masa açılamadı.');await salonTick(true);await onlineApi('/api/lobby/invite',{id:salon.id,token:salon.token,roomId:online.roomId,roomToken:online.token,to:p.id});salon.invited.set(p.id,Date.now());notify(`Masan açıldı, ${p.name} adlı oyuncuya davet gönderildi.`)}catch(e){notify(e.message);btn.disabled=false;btn.textContent='Birlikte oyna'}}
+async function joinFromSalon(id){$('createSheet').classList.add('hidden');$('openCreate').classList.remove('hidden');await joinTable(id);salonTick(true)}
+
+// Gelen davetler
+function renderInvites(invites){const stack=$('inviteStack');const live=new Set(invites.map(i=>i.id));stack.querySelectorAll('.invite-card').forEach(c=>{if(!live.has(c.dataset.id))c.remove()});
+ if(online.active)return stack.innerHTML='';
+ for(const inv of invites){if(salon.dismissed.has(inv.id)||stack.querySelector(`[data-id="${CSS.escape(inv.id)}"]`))continue;const c=document.createElement('div');c.className='invite-card';c.dataset.id=inv.id;
+  c.innerHTML=`<div class="top"><span class="ic">🎴</span><p><b>${escapeHtml(inv.fromName)}</b> seni masasına çağırıyor: <b>${escapeHtml(inv.tableName)}</b></p></div><div class="row"><button class="outline" type="button" data-a="no">Hayır</button><button class="primary" type="button" data-a="yes">Katıl</button></div><div class="bar" style="animation-duration:${Math.max(1,inv.expiresIn)/1000}s"></div>`;
+  c.querySelector('[data-a="no"]').onclick=()=>answerInvite(inv,false,c);c.querySelector('[data-a="yes"]').onclick=()=>answerInvite(inv,true,c);
+  setTimeout(()=>c.remove(),Math.max(1000,inv.expiresIn));stack.append(c);
+  if(!salon.seenInvites.has(inv.id)){salon.seenInvites.add(inv.id);sound('turn');buzz([60,40,60]);attention(true)}}}
+async function answerInvite(inv,accept,card){salon.dismissed.add(inv.id);card.remove();try{const x=await onlineApi('/api/lobby/answer',{id:salon.id,token:salon.token,inviteId:inv.id,accept});if(!accept)return;if(online.active)await leaveOnline();$('setup').classList.add('hidden');if(!lobbyOpen())showLobby();await joinTable(x.roomId)}catch(e){notify(e.message)}}
+
+// Masa oluşturma paneli ve bölümlü seçiciler
+const SEG_LABELS={onlineHumans:v=>[v,`${4-v} bot`],onlineRounds:v=>[v,'el']};
+function paintSegs(){document.querySelectorAll('#onlineLobby .seg').forEach(seg=>{const sel=$(seg.dataset.for);if(!sel)return;if(!seg.children.length)for(const o of sel.options){const b=document.createElement('button');b.type='button';b.dataset.v=o.value;const [a,sub]=SEG_LABELS[sel.id](Number(o.value));b.innerHTML=`${a}<small>${sub}</small>`;b.onclick=()=>{sel.value=o.value;sel.dispatchEvent(new Event('change'));paintSegs()};seg.append(b)}[...seg.children].forEach(b=>b.classList.toggle('on',b.dataset.v===sel.value))})}
+paintSegs();
+$('openCreate').onclick=()=>{$('createSheet').classList.remove('hidden');$('openCreate').classList.add('hidden');if($('onlineName').value==='Yeni masa')$('onlineName').value=`${salonName()} masası`;$('onlineName').focus()};
+$('cancelCreate').onclick=()=>{$('createSheet').classList.add('hidden');$('openCreate').classList.remove('hidden')};
+document.querySelectorAll('#onlineLobby .salon-tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#onlineLobby .salon-tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('#onlineLobby .salon-pane').forEach(p=>p.classList.toggle('on',p.dataset.pane===b.dataset.tab))});
+$('onlinePlayer').addEventListener('input',()=>{$('salonMeAv').textContent=initialOf(salonName());clearTimeout(salon.nameTimer);salon.nameTimer=setTimeout(()=>{if(salon.id)salonHello().then(()=>salonTick(true)).catch(()=>{})},700)});
+$('salonMeAv').textContent=initialOf(salonName());
+
+// Salonu aç/kapat: eski 5 sn'lik listeleme yerine salon nabzı
+loadTables=()=>salonTick(true);
+showLobby=function(){$('setup').classList.add('hidden');$('onlineLobby').classList.remove('hidden');$('lobbyListView').classList.remove('hidden');$('roomView').classList.add('hidden');$('createSheet').classList.add('hidden');$('openCreate').classList.remove('hidden');clearInterval(online.lobbyPoll);salonTick(true)};
+$('onlineLobbyBtn').onclick=guardOnline(()=>showLobby());$('refreshTables').onclick=()=>salonTick(true);
+$('closeLobby').onclick=()=>{if(online.active){guardOnline(()=>$('closeLobby').onclick())();return}$('onlineLobby').classList.add('hidden');$('setup').classList.remove('hidden');clearInterval(online.lobbyPoll);$('inviteStack').innerHTML='';if(salon.id){onlineApi('/api/lobby/bye',{id:salon.id,token:salon.token}).catch(()=>{});salon.id=null;salon.token=null;try{sessionStorage.removeItem('pisYediliSalon')}catch{}}};
+
+// Odadaki koltukları yuvarlak masa olarak çiz (sen saat 6'da)
+function renderRoomTable(r){const box=$('roomSeats');if(!box)return;const mySeatNow=online.seat??0,canPick=online.active&&!online.host&&r.status==='waiting';let open=r.status==='waiting'?r.openSeats:0;
+ const seats=[0,1,2,3].map(i=>{const p=r.players.find(q=>q.seat===i);return p?{seat:i,kind:p.bot?'bot':'human',name:p.name}:{seat:i,kind:null}});
+ const empties=seats.filter(s=>!s.kind);empties.forEach(s=>{s.kind=open-->0?'open':'bot';s.name=s.kind==='bot'?'Bilgisayar':'Boş koltuk'});
+ const table=document.createElement('div');table.className='room-table';table.innerHTML=`<div class="ctr">${r.status==='playing'?'Oyunda':'Pis Yedili'}</div>`;
+ for(const s of seats){const pos=(s.seat-mySeatNow+4)%4,me=s.seat===mySeatNow&&s.kind==='human',pickable=canPick&&s.kind==='open';const el=document.createElement(pickable?'button':'div');if(pickable){el.type='button';el.onclick=()=>chooseRoomSeat(s.seat);el.title='Bu koltuğa geç'}
+  el.className=`rseat p${pos} ${s.kind}${me?' me':''}`;el.innerHTML=`<span class="ra" style="--h:${hueOf(s.name)}">${s.kind==='human'?escapeHtml(initialOf(s.name)):s.kind==='bot'?'🤖':'+'}</span><span class="rn">${s.kind==='human'?escapeHtml(s.name)+(s.seat===0?' <em>★</em>':''):s.kind==='bot'?'Bilgisayar':pickable?'Buraya geç':'Bekleniyor'}</span>`;table.append(el)}
+ box.innerHTML='';box.append(table)}
+const _renderRoomBase=renderRoom;renderRoom=function(r){_renderRoomBase(r);try{renderRoomTable(r);renderRoomInvites()}catch(e){console.warn(e)}};
 (async()=>{if(await resumeSession())return;const inviteId=new URLSearchParams(location.search).get('masa');if(!inviteId)return;history.replaceState(null,'',location.pathname);
  const savedName=(prefs.f.onlinePlayer||'').trim();if(savedName&&savedName!=='Oyuncu'){$('setup').classList.add('hidden');await joinTable(inviteId);if(!online.active)showLobby();return}
  showLobby();notify('Davet edildin! Adını yaz, sonra listeden masaya otur.');$('onlinePlayer')?.focus()})();
